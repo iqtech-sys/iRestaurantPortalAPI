@@ -40,7 +40,7 @@ public class EmailServiceImpl implements EmailService {
     private String resetLinkBase;
 
     @Override
-    @Async
+    @Async(value = "backgroundTaskExecutor")
     public void sendEmail(String to, String token, String language) {
         String resetLink = resetLinkBase + token;
         logger.info(">>> Preparing to send password reset email to: {} (Language: {})", to, language);
