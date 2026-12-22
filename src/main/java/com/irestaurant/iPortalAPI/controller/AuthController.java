@@ -95,13 +95,12 @@ public class AuthController {
         String sessionId = headerAccessor.getSessionId();
         try {
             String token = userService.loginUser(request.getEmail(), request.getPassword()).get();
-            var authorities = userService.loadUserByEmail(request.getEmail())
-                    .getAuthorities();
+            var authorities = userService.loadUserByEmail(request.getEmail()).getAuthorities();
             Set<String> roleNames = authorities.stream()
                                                .map(auth -> auth.getAuthority())
                                                .collect(Collectors.toSet());
             messagingTemplate.convertAndSendToUser(sessionId, "/queue/login", // "/topic/auth",
-                    new AuthResponse("1", token, "Login successful", roleNames, null));
+                                                   new AuthResponse("1", token, "Login successful", roleNames, null));
 
         } catch (Exception e) {
             int code = -1;
@@ -109,7 +108,7 @@ public class AuthController {
                 code = ((InvalidCredentials_1101) e.getCause()).getCode();
             }
             messagingTemplate.convertAndSendToUser(sessionId, "/queue/login", // "/topic/auth",
-                    new AuthResponse(String.valueOf(code), null, "Error: " + e.getMessage(), null, null));
+                                                   new AuthResponse(String.valueOf(code), null, "Error: " + e.getMessage(), null, null));
         }
     }
 
