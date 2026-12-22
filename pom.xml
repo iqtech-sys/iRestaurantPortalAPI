@@ -128,7 +128,6 @@
             <version>0.11.5</version>
             <scope>runtime</scope>
         </dependency>
-        
 
         <!-- Springwolf 1.0+ for Spring Boot 3.x -->
         <dependency>
@@ -136,22 +135,26 @@
             <artifactId>springwolf-core</artifactId>
             <version>1.21.0</version>
         </dependency>
+        
         <dependency>
             <groupId>io.github.springwolf</groupId>
             <artifactId>springwolf-stomp</artifactId>
             <version>1.21.0</version>
         </dependency>
+        
         <dependency>
             <groupId>io.github.springwolf</groupId>
             <artifactId>springwolf-ui</artifactId>
             <version>1.21.0</version>
         </dependency>
+        
         <!-- Swagger models for Springwolf configuration -->
         <dependency>
             <groupId>io.swagger.core.v3</groupId>
             <artifactId>swagger-models-jakarta</artifactId>
             <version>2.2.40</version>
         </dependency>
+        
         <dependency>
             <groupId>io.swagger.core.v3</groupId>
             <artifactId>swagger-annotations-jakarta</artifactId>
@@ -163,20 +166,29 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
+        
         <!-- Micrometer Registry for Prometheus -->
         <dependency>
             <groupId>io.micrometer</groupId>
             <artifactId>micrometer-registry-prometheus</artifactId>
         </dependency>
+        
         <!-- Micrometer Tracing for distributed tracing (OpenTelemetry) -->
         <dependency>
             <groupId>io.micrometer</groupId>
             <artifactId>micrometer-tracing-bridge-otel</artifactId>
         </dependency>
+        
         <!-- OpenTelemetry Zipkin Exporter for exporting traces to Zipkin -->
         <dependency>
             <groupId>io.opentelemetry</groupId>
             <artifactId>opentelemetry-exporter-zipkin</artifactId>
+        </dependency>
+        
+        <dependency>
+            <groupId>io.opentelemetry.instrumentation</groupId>
+            <artifactId>opentelemetry-spring-boot-starter</artifactId>
+            <version>2.34.0</version>
         </dependency>
         
         <!-- Provide Kotlin Standard library for annotation processor compatibility (OkHttp / ObjectBox) -->
@@ -191,16 +203,10 @@
             <artifactId>resilience4j-spring-boot3</artifactId>
             <version>2.1.0</version>
         </dependency>
+        
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-aop</artifactId>
-        </dependency>
-        
-        <!-- Codecentric tracing, monitoring, logging -->
-        <dependency>
-            <groupId>de.codecentric</groupId>
-            <artifactId>spring-boot-admin-starter-client</artifactId>
-            <version>4.2.0</version>
         </dependency>
 
         <!-- Cucumber Testing -->
@@ -224,6 +230,18 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+    
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>io.opentelemetry.instrumentation</groupId>
+                <artifactId>opentelemetry-instrumentation-bom</artifactId>
+                <version>2.33.1</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
     
     <build>
         <plugins>
