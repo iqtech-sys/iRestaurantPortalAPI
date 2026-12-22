@@ -180,11 +180,11 @@
         </dependency>
         
         <!-- OpenTelemetry -->
-        <dependency>
+<!--        <dependency>
             <groupId>io.opentelemetry.instrumentation</groupId>
             <artifactId>opentelemetry-spring-boot-starter</artifactId>
             <version>2.34.0</version>
-        </dependency>
+        </dependency>-->
         
         <!-- Provide Kotlin Standard library for annotation processor compatibility (OkHttp / ObjectBox) -->
         <dependency>
@@ -226,7 +226,7 @@
         </dependency>
     </dependencies>
     
-    <dependencyManagement>
+<!--    <dependencyManagement>
         <dependencies>
             <dependency>
                 <groupId>io.opentelemetry.instrumentation</groupId>
@@ -236,7 +236,7 @@
                 <scope>import</scope>
             </dependency>
         </dependencies>
-    </dependencyManagement>
+    </dependencyManagement>-->
     
     <build>
         <plugins>
