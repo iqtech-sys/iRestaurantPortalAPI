@@ -53,6 +53,8 @@ public class EmailServiceImpl implements EmailService {
             helper.setTo(to);
             helper.setSubject(emailSubject);
 
+            logger.info(">>> Preparing to load the template");
+            
             String htmlContent = loadEmailTemplate(resetLink, language);
             helper.setText(htmlContent, true); // true = isHtml
 
